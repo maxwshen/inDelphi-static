@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Predict CRISPR repair outcomes with inDelphi.">
+  <title>inDelphi — Single mode</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css">
+  <script defer src="plotly.min.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="sticky">
+  <h1>inDelphi</h1>
+  <nav><a class="selected" href="./">Single mode</a><span> • </span><a href="guide.html">User guide</a><span> • </span><a href="about.html">About</a></nav>
+  <div class="sequences"><label class="sr-only" for="left">Sequence before cut</label><input id="left" spellcheck="false" aria-describedby="sequence-help"><span class="cut-marker" aria-hidden="true">│</span><label class="sr-only" for="right">Sequence after cut</label><input id="right" spellcheck="false" aria-describedby="sequence-help"><button id="reverse" class="link reverse">🔃 strand</button></div>
+  <div class="sequence-controls"><span></span><span><button id="cut-left" class="arrow" aria-label="Move cut left">◄</button> Cut site <button id="cut-right" class="arrow" aria-label="Move cut right">►</button></span><span><button id="pam-left" class="arrow" aria-label="Previous PAM">◄</button> PAM <input id="pam" value="NGG" maxlength="6" aria-label="PAM sequence"> <button id="pam-right" class="arrow" aria-label="Next PAM">►</button></span></div>
+  <div class="cell-row"><a href="LICENSE.txt">Terms of use</a><span>Cell type: <strong id="current-cell">mESC</strong></span><div id="cells" aria-label="Choose cell type"></div></div>
+</header>
+<main>
+  <p id="sequence-help" class="sr-only">Enter the sequence before and after the cut site. Predictions update automatically.</p>
+  <div id="status" role="status" aria-live="polite">Loading inDelphi model…</div>
+  <section class="module" id="summary-section"><h2 id="summary-title">Summary of predictions</h2><div class="summary-grid"><div class="table-wrap"><table class="alignments"><thead><tr><th>Alignment</th><th>Category</th><th>%</th><th>Frequency (%)</th></tr></thead><tbody id="summary"></tbody></table></div></div></section>
+  <div id="results" class="animate-bottom" hidden>
+    <section class="module"><h2>Indel length predictions</h2><div class="charts"><div id="frame-chart" class="chart"></div><div id="length-chart" class="chart"></div></div><p class="download"><a id="share" href="#">🔗 Shareable link to your results</a></p></section>
+    <section class="module"><h2 id="comparison-title">Comparison to predictions at SpCas9 target sites in human exons and introns</h2><div id="comparisons"></div><p class="download"><button id="download-stats" class="link">📑 Download summary statistics</button></p></section>
+    <section class="module"><h2>All predictions of 1-bp insertion and 1- to 60-bp deletion events</h2><div class="filters">
+      <fieldset><legend>Display indel type:</legend><label><input type="checkbox" value="ins" checked> 1-bp insertions</label><label><input type="checkbox" value="mh" checked> Microhomology deletions</label><label><input type="checkbox" value="mhless" checked> Microhomology-less deletions</label></fieldset>
+      <label>Sort by: <select id="sort"><option value="frequency">Frequency</option><option value="length">Indel length</option></select></label>
+      <label>Frequency range (%): <input id="min-frequency" aria-label="Minimum frequency" type="number" min="0" max="100" value="0.05" step="0.05"> to <input id="max-frequency" aria-label="Maximum frequency" type="number" min="0" max="100" value="100" step="0.05"></label>
+      <label>Deletion length range (bp): <input id="min-length" aria-label="Minimum deletion length" type="number" min="1" max="59" value="1"> to <input id="max-length" aria-label="Maximum deletion length" type="number" min="1" max="59" value="35"></label>
+    </div><p class="download"><button id="download-rows" class="link">📜 Download table of inDelphi genotype predictions</button></p><div class="table-wrap all-table"><table><thead><tr><th>Alignment</th><th>Category</th><th>Frequency (%)</th><th></th></tr></thead><tbody id="all-outcomes"></tbody></table></div><p id="outcome-count"></p></section>
+  </div>
+  <footer>inDelphi is for research use. Predictions describe repair outcomes, not cutting efficiency. Please cite Shen et al., <a href="https://doi.org/10.1038/s41586-018-0686-x">Nature (2018)</a>. <a href="LICENSE.txt">Terms of use</a>.</footer>
+</main>
+</body></html>
